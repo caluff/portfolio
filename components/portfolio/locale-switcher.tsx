@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import {useRouter} from "next/navigation";
 import {useLocale, useTranslations} from "next-intl";
 
 import {
@@ -12,7 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {getPathname, usePathname} from "@/i18n/navigation";
-import type {AppLocale} from "@/i18n/routing";
+import {localeCookieName, type AppLocale} from "@/i18n/routing";
 
 const localeOptions = {
   es: {code: "ES", flag: "/flags/es.svg"},
@@ -39,28 +40,19 @@ function LocaleOption({locale}: {locale: AppLocale}) {
 export function LocaleSwitcher() {
   const locale = useLocale();
   const pathname = usePathname();
+  const router = useRouter();
   const t = useTranslations("LocaleSwitcher");
 
   const switchLocale = (nextLocale: AppLocale | null) => {
-    if (!nextLocale) {
+    if (!nextLocale || nextLocale === locale) {
       return;
     }
 
-    if (nextLocale === locale) {
-      return;
-    }
-
-    const localizedPathname = getPathname({
-      locale: nextLocale,
-      href: pathname,
-      forcePrefix: true,
-    });
-
-    // The localized root layout must rerun its html/lang and theme bootstrap.
-    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    window.location.assign(
-      `${localizedPathname}${window.location.search}${window.location.hash}`,
-    );
+    const {search, hash} = window.location;
+    const target = getPathname({locale: nextLocale, href: pathname});
+    // Set the preference before navigating directly to "/" to avoid the /es redirect.
+    document.cookie = `${localeCookieName}=${nextLocale}; Path=/; SameSite=Lax`;
+    router.replace(`${target}${search}${hash}`, {scroll: false});
   };
 
   return (

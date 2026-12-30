@@ -56,11 +56,11 @@
   },
   "Cover": {
     "ariaLabel": "Portfolio cover",
-    "selectorLabel": "Change cover image",
-    "imageOptions": {
-      "1": "Show pixelated cover",
-      "2": "Show cyan cover",
-      "3": "Show warm dotted cover"
+    "selectorLabel": "Change accent color",
+    "accentOptions": {
+      "purple": "Purple",
+      "orange": "Orange",
+      "cyan": "Cyan"
     }
   },
   "Profile": {

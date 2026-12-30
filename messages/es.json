@@ -56,11 +56,11 @@
   },
   "Cover": {
     "ariaLabel": "Portada del portfolio",
-    "selectorLabel": "Cambiar imagen de portada",
-    "imageOptions": {
-      "1": "Mostrar portada pixelada",
-      "2": "Mostrar portada en cian",
-      "3": "Mostrar portada de puntos cálidos"
+    "selectorLabel": "Cambiar color de acento",
+    "accentOptions": {
+      "purple": "Morado",
+      "orange": "Naranja",
+      "cyan": "Cian"
     }
   },
   "Profile": {

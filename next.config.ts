@@ -4,7 +4,9 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  rewrites() {
+    return [{source: "/", destination: "/es"}];
+  },
   experimental: {
     useTypeScriptCli: true,
   },

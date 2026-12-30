@@ -11,14 +11,10 @@ import {
   type ThemeTogglerProps as ThemeTogglerPrimitiveProps,
 } from '@/components/animate-ui/primitives/effects/theme-toggler';
 import {Button} from '@/components/ui/button';
+import {useHydrated} from '@/hooks/use-hydrated';
 import {playSound} from '@/lib/sound-engine';
 import {switchOffSound} from '@/lib/switch-off';
 import {switchOnSound} from '@/lib/switch-on';
-
-const subscribeToHydration = () => () => {
-};
-const getClientSnapshot = () => true;
-const getServerSnapshot = () => false;
 
 const getIcon = (
   effective: ThemeSelection,
@@ -81,11 +77,7 @@ function ThemeTogglerButton({
                               ...props
                             }: ThemeTogglerButtonProps) {
   const {theme, resolvedTheme, setTheme} = useTheme();
-  const isHydrated = React.useSyncExternalStore(
-    subscribeToHydration,
-    getClientSnapshot,
-    getServerSnapshot,
-  );
+  const isHydrated = useHydrated();
 
   return (
     <ThemeTogglerPrimitive
